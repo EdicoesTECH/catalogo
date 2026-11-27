@@ -29,8 +29,8 @@ export async function GET(req: Request) {
       assumido_em,
       CASE
         WHEN status IN ('paid', 'completed', 'confirmed') THEN 'pago'
-        WHEN total_geral > 0                       THEN 'aguarda_pagamento'
-        WHEN frete > 0                            THEN 'frete_cotado'
+        WHEN total_geral > 0                        THEN 'aguarda_pagamento'
+        WHEN shipping_address IS NOT NULL           THEN 'frete_cotado'
         ELSE                                          'carrinho_aberto'
       END AS etapa
     FROM carts
