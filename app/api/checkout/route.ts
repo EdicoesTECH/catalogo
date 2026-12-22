@@ -36,6 +36,10 @@ export async function POST(req: Request) {
 
     const customer_phone = String(body?.customer_phone || "").trim();
 
+    if (customer_phone.replace(/\D/g, "").length < 10) {
+      throw new Error("Pedido sem telefone. Abra o catálogo pelo link enviado no WhatsApp.");
+    }
+
     // Enriquecer itens consultando o banco
     const { rows: produtos } = await pool.query<Produto>(
       `SELECT

@@ -114,6 +114,10 @@ export default function CheckoutPage() {
     const session_id     = localStorage.getItem(LS_SESSION_KEY) || "";
     const customer_phone = localStorage.getItem("carrinho_customer_phone_v1") || "";
 
+    if (customer_phone.replace(/\D/g, "").length < 10) {
+      return setErrorMsg("Não identificamos seu WhatsApp. Volte à nossa conversa e abra o catálogo pelo link que enviamos.");
+    }
+
     try {
       setSending(true);
       const r = await fetch("/api/checkout", {
